@@ -89,6 +89,10 @@ return {
 - `autoread` is enabled with a 1-second polling timer (`checktime`) so external file changes are auto-detected
 - VSCode-specific configuration in `lua/config/vscode.lua` when `vim.g.vscode` is true
 
+### Snippets
+- Lua snippets live in `snippets/` and are loaded by LuaSnip's `from_lua` loader (`lua/plugins/luasnip.lua`)
+- `snippets/` is gitignored: it holds personal/local snippets and must not be committed
+
 ### Performance Considerations
 - Treesitter disabled for files >100KB
 - Auto-install of missing parsers
