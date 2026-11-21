@@ -9,6 +9,7 @@ return {
         "hrsh7th/cmp-buffer",
         "hrsh7th/cmp-path",
         "hrsh7th/cmp-cmdline",
+        "bydlw98/cmp-env",
     },
 
     config = function()
@@ -40,6 +41,7 @@ return {
                 { name = "luasnip", keyword_length = 2 },
                 { name = "buffer",  keyword_length = 3 },
                 { name = "path" },
+                { name = "env" },
             },
             mapping = cmp.mapping.preset.insert({
                 ["<C-p>"] = cmp.mapping.select_prev_item(cmp_select),
