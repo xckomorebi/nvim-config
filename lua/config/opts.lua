@@ -33,3 +33,4 @@ vim.opt.fillchars = {
     diff = " ",  -- character shown in filler lines
 }
 
+vim.opt.clipboard = "unnamedplus"
