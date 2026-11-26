@@ -35,24 +35,22 @@ return {
 ```
 
 ### Language Server Protocol
-- **LSP setup**: Native Neovim 0.10+ API via `vim.lsp.enable()` in `lua/lsp/init.lua`
+- **LSP setup**: Native Neovim 0.11+ API via `vim.lsp.enable()` in `lua/lsp/init.lua`
 - **LSP directory**: `lua/lsp/` - each language server has its own configuration file
-- **Supported LSPs**: gopls, ty, luals, clangd, jsonls, ts_ls
+- **Supported LSPs**: gopls, ty, luals, clangd, jsonls, ts_ls, rust_analyzer
 - **Auto-formatting**: Go files run organize-imports + format on save (`BufWritePre`)
 - **Diagnostics**: Show floating window on `CursorHold` (configured in `lua/lsp/init.lua`)
 
 ### AI Integration
 - **Primary AI**: Claude Code (`claudecode.nvim`) - configured in `lua/plugins/claude.lua`
 - **Key mappings**: `<leader>aa` to toggle, `<leader>af` to focus, `<leader>at` to send selection (visual)
-- **Alternative**: Sidekick (currently disabled in `lua/plugins/sidekick.lua`)
-- **Code completion**: GitHub Copilot (`lua/plugins/copilot.lua`)
 
 ### Other Notable Plugins
 - **noice.nvim**: Replaces UI for messages, cmdline, and popupmenu
 - **which-key.nvim**: Shows key binding hints on leader key press
 - **auto-session**: Automatic session save/restore per directory
 - **neotest**: Test runner UI (`lua/plugins/neotest.lua`)
-- **nvim-surround** / **nvim-autopairs**: Text object surround and auto-pair completion
+- **vim-surround** / **nvim-autopairs**: Text object surround and auto-pair completion
 
 ## Key Mapping Conventions
 - Global leader is Space (` `)
@@ -64,9 +62,9 @@ return {
 - `<leader>tu`: Toggle Sonokai theme transparency
 
 ### Telescope Key Mappings
-- `<leader>fp/fP`: Find files / git-aware find
+- `<leader>fp/fP`: Git-aware find / find all files
 - `<leader>fg`: Live grep (with args support)
-- `<leader>fs/fb/fd/fk`: Git status / Buffers / Diagnostics / Keymaps
+- `<leader>fs/fb/fd/fk`: Git status / Buffers / Diagnostics / Keymaps (`fh` help tags, `fc` commands)
 - `<C-]>`: LSP go-to-definition, `grr/gri/grt/gO`: LSP references/implementations/types/symbols
 
 ## Custom Commands
@@ -87,6 +85,7 @@ return {
 
 ### Notable Behaviors
 - `autoread` is enabled with a 1-second polling timer (`checktime`) so external file changes are auto-detected
+- `clipboard` is set to `unnamedplus`, so yanks and pastes use the system clipboard (in both full Neovim and VSCode configs)
 - VSCode-specific configuration in `lua/config/vscode.lua` when `vim.g.vscode` is true
 
 ### Snippets
