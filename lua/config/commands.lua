@@ -60,7 +60,7 @@ vim.api.nvim_create_user_command("RestartLsp", function()
     end, 100)
 end, {})
 
-vim.api.nvim_create_user_command("DeleteAllOtherBuffers", function()
+vim.api.nvim_create_user_command("CloseOtherBuffers", function()
     local current_buf = vim.api.nvim_get_current_buf()
     local buffers = vim.api.nvim_list_bufs()
     local skip_filetypes = {
@@ -94,6 +94,6 @@ vim.api.nvim_create_user_command("DeleteAllOtherBuffers", function()
     end
 
     if delete_count > 0 then
-        print(delete_count .. " buffers has been deleted!")
+        print(delete_count .. (delete_count == 1 and " buffer has" or " buffers have") .. " been closed!")
     end
 end, {})

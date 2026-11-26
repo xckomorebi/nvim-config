@@ -240,7 +240,7 @@ A feature-rich, modular Neovim configuration written in Lua, with Claude Code in
 | `:ToggleSonokaiTransparency` | Toggle the Sonokai transparent background |
 | `:FormatJSON [cmd]` | Format JSON in the current line or visual range with `jq` (or a custom command) |
 | `:RestartLsp` | Restart all LSP clients attached to the current buffer |
-| `:DeleteAllOtherBuffers` | Close all buffers except the current one |
+| `:CloseOtherBuffers` | Close all buffers except the current one |
 
 ## Customization
 
