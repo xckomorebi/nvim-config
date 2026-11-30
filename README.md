@@ -171,6 +171,7 @@ A feature-rich, modular Neovim configuration written in Lua, with Claude Code in
 │   │   ├── remap.lua          # Key mappings
 │   │   ├── autocmd.lua        # Auto-commands and LSP formatting
 │   │   ├── commands.lua       # Custom commands
+│   │   ├── filetype.lua       # File type detection (vim.filetype.add)
 │   │   └── vscode.lua         # VSCode-Neovim config
 │   ├── plugins/               # Plugin configurations (one file per plugin)
 │   │   ├── claude.lua         # Claude Code assistant
@@ -192,10 +193,6 @@ A feature-rich, modular Neovim configuration written in Lua, with Claude Code in
 │   ├── gomod.lua              # go.mod settings
 │   ├── javascript.lua         # JavaScript settings
 │   └── json.lua               # JSON settings
-├── ftdetect/                  # File type detection
-│   ├── dockerfile.lua
-│   ├── gitignore.lua
-│   └── json.lua
 └── snippets/                  # Personal Lua snippets (gitignored)
 ```
 

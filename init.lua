@@ -6,6 +6,7 @@ else
     require("config.remap")
     require("config.autocmd")
     require("config.commands")
+    require("config.filetype")
 
     require("lsp")
 end

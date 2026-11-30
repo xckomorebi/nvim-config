@@ -15,6 +15,7 @@ This is a modern Neovim configuration written in Lua, using lazy.nvim as the plu
 - `lua/config/remap.lua`: Key mappings
 - `lua/config/autocmd.lua`: Auto-commands and LSP formatting
 - `lua/config/commands.lua`: Custom user commands
+- `lua/config/filetype.lua`: File type detection via `vim.filetype.add()`
 
 ### Plugin Management
 - **Plugin manager**: lazy.nvim (folke/lazy.nvim)
@@ -80,7 +81,7 @@ return {
 - **JSON**: Auto-detects indent size from file content (`ftplugin/json.lua`)
 - **JavaScript**: Per-file settings in `ftplugin/javascript.lua`
 - **General**: 4-space tabs, line numbers, smart case search
-- **File type detection**: `ftdetect/` directory (dockerfile, gitignore)
+- **File type detection**: `lua/config/filetype.lua` via `vim.filetype.add()` (lowercase `dockerfile.*`, `skipped_tests.txt` as gitignore, `*.code-snippets` and `.vscode/*.json` as jsonc); do not add `ftdetect/` autocmds
 - **File type plugins**: `ftplugin/` directory
 
 ### Notable Behaviors
