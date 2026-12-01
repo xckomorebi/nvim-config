@@ -9,5 +9,6 @@ vim.filetype.add({
     pattern = {
         ["dockerfile%..*"] = "dockerfile",
         [".*/%.vscode/.*%.json"] = "jsonc",
+        [".*%.code%-workspace"] = "jsonc"
     },
 })
