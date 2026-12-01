@@ -12,6 +12,7 @@ return {
 
     opts = {
         suppressed_dirs = { "~/" },
+        purge_after_minutes = 4320, -- auto-purge sessions older than 3 days
 
         close_filetypes_on_save = {
             "NvimTree",
