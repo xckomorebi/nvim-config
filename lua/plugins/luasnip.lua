@@ -9,8 +9,14 @@ return {
     config = function()
         local luasnip = require("luasnip")
 
-        -- Load VSCode-style snippets from friendly-snippets and any local snippets
-        require("luasnip.loaders.from_vscode").lazy_load( { paths = vim.fn.getcwd() .. "/.vscode" } )
+        -- Load all standalone VS Code snippets from the current project.
+        for _, path in ipairs(vim.fn.glob(".vscode/*.code-snippets", false, true)) do
+            require("luasnip.loaders.from_vscode").load_standalone({
+                path = vim.fn.fnamemodify(path, ":p"),
+            })
+        end
+        -- LuaSnip splits VS Code's "go.mod" scope into "go" and "mod".
+        luasnip.filetype_extend("gomod", { "mod" })
         -- Load lua-style snippets from ~/.config/nvim/snippets/
         require("luasnip.loaders.from_lua").lazy_load({ paths = vim.fn.stdpath("config") .. "/snippets" })
 
