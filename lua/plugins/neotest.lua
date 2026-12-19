@@ -27,5 +27,6 @@ return {
             { "<leader>tS", function() require("neotest").run.stop() end,                         desc = "Stop tests" },
             { "<leader>td", function() require("neotest").run.run({ strategy = "dap" }) end,      desc = "Debug nearest test" },
         },
+        enabled = false
     },
 }
