@@ -72,6 +72,7 @@ return {
 - `:ToggleSonokaiTransparency`: Toggle background transparency for the sonokai theme
 - `:FormatJSON`: Format JSON in the current line or visual selection using `jq`
 - `:RestartLsp`: Stop and restart all LSP clients attached to the current buffer
+- `:CurlTo <preset> [format]`: Rewrite selected curl URL and auth header (`x-api-key`/`Authorization`) using a preset from `~/.config/curlto/presets.json` (override with `$CURLTO_PRESETS`; e.g. `:'<,'>CurlTo ds`, `:'<,'>CurlTo glm resp`); without a visual selection it scans the buffer and requires exactly one curl command; body untouched. Implementation in `lua/curlto/` (`init.lua` command/completion, `convert.lua` tokenizer/rewriter, `presets.lua` loader)
 - `:CloseOtherBuffers`: Close all buffers except current (skips NvimTree, quickfix, toggleterm, Claude terminals, and unsaved buffers)
 
 ## Important Configuration Details
